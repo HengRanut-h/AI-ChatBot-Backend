@@ -1,0 +1,199 @@
+AiChatbot-Backend-Full-Code/
+├── .config/
+│   └── dotnet-tools.json
+├── scripts/
+│   ├── Create-Migration.ps1
+│   ├── Initialize-Solution.ps1
+│   ├── Run-Api.ps1
+│   ├── Run-Worker.ps1
+│   └── Update-Database.ps1
+├── src/
+│   ├── AiChatbot.Api/
+│   │   ├── Controllers/
+│   │   │   ├── V1/
+│   │   │   │   ├── AdminConfigurationController.cs
+│   │   │   │   ├── AdminObservabilityController.cs
+│   │   │   │   ├── AdminRolesController.cs
+│   │   │   │   ├── AdminUsersController.cs
+│   │   │   │   ├── AiController.cs
+│   │   │   │   ├── AuthController.cs
+│   │   │   │   ├── ConversationsController.cs
+│   │   │   │   ├── KnowledgeBasesController.cs
+│   │   │   │   ├── MessagesController.cs
+│   │   │   │   ├── ModelConfigurationsController.cs
+│   │   │   │   ├── ModelsController.cs
+│   │   │   │   ├── NotificationsController.cs
+│   │   │   │   ├── ProfileController.cs
+│   │   │   │   ├── PromptsController.cs
+│   │   │   │   └── TrainingController.cs
+│   │   │   └── ApiControllerBase.cs
+│   │   ├── ExceptionHandling/
+│   │   │   └── GlobalExceptionHandler.cs
+│   │   ├── Extensions/
+│   │   │   └── ClaimsPrincipalExtensions.cs
+│   │   ├── Hubs/
+│   │   │   ├── ChatHub.cs
+│   │   │   └── GenerationCancellationRegistry.cs
+│   │   ├── Middleware/
+│   │   │   └── AuditMiddleware.cs
+│   │   ├── Services/
+│   │   │   ├── AuditWriter.cs
+│   │   │   ├── FeatureGate.cs
+│   │   │   └── KnowledgeSearchService.cs
+│   │   ├── AiChatbot.Api.csproj
+│   │   ├── appsettings.Development.json
+│   │   ├── appsettings.json
+│   │   └── Program.cs
+│   ├── AiChatbot.Application/
+│   │   ├── Abstractions/
+│   │   │   ├── Ai/
+│   │   │   │   └── IChatModelService.cs
+│   │   │   ├── Authentication/
+│   │   │   │   ├── IPasswordService.cs
+│   │   │   │   └── ITokenService.cs
+│   │   │   ├── Knowledge/
+│   │   │   │   ├── IDocumentTextExtractor.cs
+│   │   │   │   ├── IEmbeddingService.cs
+│   │   │   │   └── IKnowledgeSearchService.cs
+│   │   │   └── Training/
+│   │   │       └── ITrainingRuntime.cs
+│   │   ├── Common/
+│   │   │   ├── Exceptions/
+│   │   │   │   └── AppExceptions.cs
+│   │   │   ├── Models/
+│   │   │   │   ├── ApiResponse.cs
+│   │   │   │   └── PagedResult.cs
+│   │   │   └── Security/
+│   │   │       └── Permissions.cs
+│   │   ├── Contracts/
+│   │   │   ├── Ai/
+│   │   │   │   └── AiContracts.cs
+│   │   │   ├── Authentication/
+│   │   │   │   └── AuthContracts.cs
+│   │   │   ├── Conversations/
+│   │   │   │   └── ConversationContracts.cs
+│   │   │   ├── Knowledge/
+│   │   │   │   └── KnowledgeContracts.cs
+│   │   │   ├── Models/
+│   │   │   │   └── ModelContracts.cs
+│   │   │   └── Training/
+│   │   │       └── TrainingContracts.cs
+│   │   ├── Validators/
+│   │   │   └── AuthValidators.cs
+│   │   ├── AiChatbot.Application.csproj
+│   │   └── DependencyInjection.cs
+│   ├── AiChatbot.Domain/
+│   │   ├── Common/
+│   │   │   └── Entities/
+│   │   │       ├── AuditableEntity.cs
+│   │   │       └── BaseEntity.cs
+│   │   ├── Modules/
+│   │   │   ├── Administration/
+│   │   │   │   ├── Entities/
+│   │   │   │   │   ├── AuditLog.cs
+│   │   │   │   │   ├── FeatureFlag.cs
+│   │   │   │   │   ├── Notification.cs
+│   │   │   │   │   ├── SystemLog.cs
+│   │   │   │   │   ├── SystemSetting.cs
+│   │   │   │   │   ├── UsageLog.cs
+│   │   │   │   │   └── UserFeedback.cs
+│   │   │   │   └── Enums/
+│   │   │   │       ├── FeedbackStatus.cs
+│   │   │   │       ├── FeedbackType.cs
+│   │   │   │       └── SystemLogLevel.cs
+│   │   │   ├── Conversations/
+│   │   │   │   ├── Entities/
+│   │   │   │   │   ├── Conversation.cs
+│   │   │   │   │   ├── Message.cs
+│   │   │   │   │   └── MessageAttachment.cs
+│   │   │   │   └── Enums/
+│   │   │   │       ├── ConversationStatus.cs
+│   │   │   │       ├── MessageRole.cs
+│   │   │   │       └── MessageStatus.cs
+│   │   │   ├── Identity/
+│   │   │   │   ├── Entities/
+│   │   │   │   │   ├── Permission.cs
+│   │   │   │   │   ├── RefreshToken.cs
+│   │   │   │   │   ├── Role.cs
+│   │   │   │   │   ├── RolePermission.cs
+│   │   │   │   │   ├── User.cs
+│   │   │   │   │   ├── UserActionToken.cs
+│   │   │   │   │   └── UserRole.cs
+│   │   │   │   └── Enums/
+│   │   │   │       └── UserStatus.cs
+│   │   │   ├── Knowledge/
+│   │   │   │   ├── Entities/
+│   │   │   │   │   ├── DocumentChunk.cs
+│   │   │   │   │   ├── Embedding.cs
+│   │   │   │   │   ├── KnowledgeBase.cs
+│   │   │   │   │   └── KnowledgeDocument.cs
+│   │   │   │   └── Enums/
+│   │   │   │       ├── DocumentProcessingStatus.cs
+│   │   │   │       └── KnowledgeBaseStatus.cs
+│   │   │   ├── Models/
+│   │   │   │   ├── Entities/
+│   │   │   │   │   ├── AiModel.cs
+│   │   │   │   │   ├── ModelArtifact.cs
+│   │   │   │   │   ├── ModelArtifactChunk.cs
+│   │   │   │   │   ├── ModelConfiguration.cs
+│   │   │   │   │   ├── ModelVersion.cs
+│   │   │   │   │   └── SystemPrompt.cs
+│   │   │   │   └── Enums/
+│   │   │   │       ├── AiModelProvider.cs
+│   │   │   │       ├── AiModelStatus.cs
+│   │   │   │       ├── ArtifactStatus.cs
+│   │   │   │       └── ModelVersionStatus.cs
+│   │   │   └── Training/
+│   │   │       ├── Entities/
+│   │   │       │   ├── TrainingDataset.cs
+│   │   │       │   ├── TrainingExample.cs
+│   │   │       │   ├── TrainingJob.cs
+│   │   │       │   └── TrainingMetric.cs
+│   │   │       └── Enums/
+│   │   │           ├── TrainingDatasetFormat.cs
+│   │   │           ├── TrainingDatasetStatus.cs
+│   │   │           └── TrainingJobStatus.cs
+│   │   └── AiChatbot.Domain.csproj
+│   ├── AiChatbot.Infrastructure/
+│   │   ├── Ai/
+│   │   │   └── ChatModelService.cs
+│   │   ├── Authentication/
+│   │   │   ├── JwtOptions.cs
+│   │   │   ├── JwtTokenService.cs
+│   │   │   └── PasswordService.cs
+│   │   ├── Knowledge/
+│   │   │   ├── DocumentTextExtractor.cs
+│   │   │   └── SimpleEmbeddingService.cs
+│   │   ├── Training/
+│   │   │   └── ExternalTrainingRuntime.cs
+│   │   ├── AiChatbot.Infrastructure.csproj
+│   │   └── DependencyInjection.cs
+│   ├── AiChatbot.Persistence/
+│   │   ├── Configurations/
+│   │   │   ├── AdministrationConfiguration.cs
+│   │   │   ├── ConversationConfiguration.cs
+│   │   │   ├── IdentityConfiguration.cs
+│   │   │   ├── KnowledgeConfiguration.cs
+│   │   │   ├── ModelConfiguration.cs
+│   │   │   └── TrainingConfiguration.cs
+│   │   ├── Seeding/
+│   │   │   └── DbInitializer.cs
+│   │   ├── AiChatbot.Persistence.csproj
+│   │   ├── ApplicationDbContext.cs
+│   │   ├── DependencyInjection.cs
+│   │   └── DesignTimeDbContextFactory.cs
+│   └── AiChatbot.Worker/
+│       ├── Workers/
+│       │   ├── DocumentProcessingWorker.cs
+│       │   └── TrainingJobWorker.cs
+│       ├── AiChatbot.Worker.csproj
+│       ├── appsettings.json
+│       └── Program.cs
+├── .gitignore
+├── AiChatbot.sln
+├── API-ENDPOINTS.md
+├── Directory.Build.props
+├── Directory.Packages.props
+├── global.json
+├── PHASES.md
+└── README.md

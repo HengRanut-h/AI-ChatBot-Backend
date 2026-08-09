@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <PropertyGroup>
+    <RootNamespace>AiChatbot.Worker</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AiChatbot.Application\AiChatbot.Application.csproj" />
+    <ProjectReference Include="..\AiChatbot.Persistence\AiChatbot.Persistence.csproj" />
+    <ProjectReference Include="..\AiChatbot.Infrastructure\AiChatbot.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Serilog.AspNetCore" />
+  </ItemGroup>
+</Project>

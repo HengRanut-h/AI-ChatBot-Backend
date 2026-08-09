@@ -1,0 +1,48 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AiChatbot.Domain", "src\AiChatbot.Domain\AiChatbot.Domain.csproj", "{B52F0E3E-4DBD-4B88-8D6A-CE86C2669431}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AiChatbot.Application", "src\AiChatbot.Application\AiChatbot.Application.csproj", "{30395E72-2C11-4C97-86FB-8B2DBBD93562}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AiChatbot.Persistence", "src\AiChatbot.Persistence\AiChatbot.Persistence.csproj", "{BD94F84D-7059-4F88-931E-767D987903AA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AiChatbot.Infrastructure", "src\AiChatbot.Infrastructure\AiChatbot.Infrastructure.csproj", "{8C6D62B2-0B8D-4093-A676-7E501FA310C3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AiChatbot.Api", "src\AiChatbot.Api\AiChatbot.Api.csproj", "{0E50EF88-F2EF-4E6D-A529-A4C54BD66FE8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AiChatbot.Worker", "src\AiChatbot.Worker\AiChatbot.Worker.csproj", "{2D82D029-4B17-4B16-BDAE-C251A76D3CE1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B52F0E3E-4DBD-4B88-8D6A-CE86C2669431}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B52F0E3E-4DBD-4B88-8D6A-CE86C2669431}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B52F0E3E-4DBD-4B88-8D6A-CE86C2669431}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B52F0E3E-4DBD-4B88-8D6A-CE86C2669431}.Release|Any CPU.Build.0 = Release|Any CPU
+		{30395E72-2C11-4C97-86FB-8B2DBBD93562}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{30395E72-2C11-4C97-86FB-8B2DBBD93562}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{30395E72-2C11-4C97-86FB-8B2DBBD93562}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{30395E72-2C11-4C97-86FB-8B2DBBD93562}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BD94F84D-7059-4F88-931E-767D987903AA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD94F84D-7059-4F88-931E-767D987903AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD94F84D-7059-4F88-931E-767D987903AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD94F84D-7059-4F88-931E-767D987903AA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8C6D62B2-0B8D-4093-A676-7E501FA310C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C6D62B2-0B8D-4093-A676-7E501FA310C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C6D62B2-0B8D-4093-A676-7E501FA310C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C6D62B2-0B8D-4093-A676-7E501FA310C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E50EF88-F2EF-4E6D-A529-A4C54BD66FE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E50EF88-F2EF-4E6D-A529-A4C54BD66FE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E50EF88-F2EF-4E6D-A529-A4C54BD66FE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E50EF88-F2EF-4E6D-A529-A4C54BD66FE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2D82D029-4B17-4B16-BDAE-C251A76D3CE1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D82D029-4B17-4B16-BDAE-C251A76D3CE1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2D82D029-4B17-4B16-BDAE-C251A76D3CE1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2D82D029-4B17-4B16-BDAE-C251A76D3CE1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
