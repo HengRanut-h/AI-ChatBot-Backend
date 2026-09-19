@@ -58,6 +58,8 @@ public static class DependencyInjection
         // =====================================================
 
         services.AddScoped<DbInitializer>();
+        
+        services.AddScoped<KnowledgeBaseSeeder>();
 
         // =====================================================
         // 4. DATABASE HEALTH CHECK

@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <RootNamespace>AiChatbot.Api</RootNamespace>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1118,21 +1118,37 @@ public sealed class ModelsController(
     // =========================================================
     // MAP MODEL
     // =========================================================
-
     private static ModelResponse Map(
-        AiModel model)
-    {
-        return new ModelResponse(
-            model.Id,
-            model.Name,
-            model.Slug,
-            model.Provider.ToString(),
-            model.Status.ToString(),
-            model.IsActive,
-            model.IsDefault,
-            model.ContextWindow,
-            model.MaximumOutputTokens);
-    }
+        AiModel x
+    ) =>
+        new(
+            x.Id,
+            x.Name,
+            x.Slug,
+            x.Provider.ToString(),
+            x.Status.ToString(),
+            x.IsActive,
+            x.IsDefault,
+            x.ContextWindow,
+            x.MaximumOutputTokens,
+            x.Description,
+            x.DefaultTemperature,
+            x.IsPublic
+        );
+    // private static ModelResponse Map(
+    //     AiModel model)
+    // {
+    //     return new ModelResponse(
+    //         model.Id,
+    //         model.Name,
+    //         model.Slug,
+    //         model.Provider.ToString(),
+    //         model.Status.ToString(),
+    //         model.IsActive,
+    //         model.IsDefault,
+    //         model.ContextWindow,
+    //         model.MaximumOutputTokens);
+    // }
 
     // =========================================================
     // UPLOAD ARTIFACT CHUNK REQUEST

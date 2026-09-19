@@ -1,0 +1,88 @@
+﻿services:
+
+  # First service: MySQL database
+  mysql:
+    image: mysql:8.4
+
+    # Container name
+    container_name: aichatbot-mysql
+
+    # Restart automatically unless manually stopped
+    restart: unless-stopped
+
+    # Values loaded from .env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+
+    # HOST_PORT:CONTAINER_PORT
+    # Windows -> localhost:3307
+    # MySQL container -> 3306
+    ports:
+      - "3307:3306"
+
+    # Persist MySQL data
+    volumes:
+      - aichatbot_mysql_data:/var/lib/mysql
+
+    # Check whether MySQL is ready
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"
+        ]
+
+      # Run health check every 10 seconds
+      interval: 10s
+
+      # Each check may take maximum 5 seconds
+      timeout: 5s
+
+      # Mark unhealthy after repeated failures
+      retries: 10
+
+      # Give MySQL 20 seconds to initialize
+      start_period: 20s
+
+
+  # Second service: ASP.NET Core API
+  api:
+    # Container name
+    container_name: aichatbot-api
+
+    # Build image using Dockerfile
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+
+      # Overrides ConnectionStrings:DefaultConnection
+      # from appsettings.json
+      ConnectionStrings__DefaultConnection: >
+        Server=mysql;
+        Port=3306;
+        Database=${MYSQL_DATABASE};
+        User=${MYSQL_USER};
+        Password=${MYSQL_PASSWORD};
+
+    # Windows 8080 -> API container 8080
+    ports:
+      - "8080:8080"
+
+    # Start API after MySQL becomes healthy
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+
+# Named Docker volumes
+volumes:
+  aichatbot_mysql_data:

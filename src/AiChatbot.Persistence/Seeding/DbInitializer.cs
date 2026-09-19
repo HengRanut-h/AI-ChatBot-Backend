@@ -12,7 +12,8 @@ namespace AiChatbot.Persistence.Seeding;
 
 public sealed class DbInitializer(
     ApplicationDbContext db,
-    IPasswordService passwordService)
+    IPasswordService passwordService,
+    KnowledgeBaseSeeder knowledgeBaseSeeder)
 {
     // =========================================================
     // INITIALIZE DATABASE
@@ -21,16 +22,47 @@ public sealed class DbInitializer(
     public async Task InitializeAsync(
         CancellationToken cancellationToken = default)
     {
+        // -----------------------------------------------------
+        // DATABASE MIGRATIONS
+        // -----------------------------------------------------
+
         await db.Database.MigrateAsync(
             cancellationToken);
+
+        // -----------------------------------------------------
+        // PERMISSIONS
+        // -----------------------------------------------------
 
         await SeedPermissionsAsync(
             cancellationToken);
 
+        // -----------------------------------------------------
+        // ROLES + ADMIN USER
+        // -----------------------------------------------------
+
         await SeedRolesAndAdminAsync(
             cancellationToken);
 
+        // -----------------------------------------------------
+        // DEFAULT SYSTEM DATA
+        // -----------------------------------------------------
+
         await SeedDefaultsAsync(
+            cancellationToken);
+
+        // -----------------------------------------------------
+        // KNOWLEDGE BASES
+        // -----------------------------------------------------
+        //
+        // Must run after SeedRolesAndAdminAsync because
+        // KnowledgeBase requires an OwnerUserId.
+        //
+        // The KnowledgeBaseSeeder is idempotent, so starting
+        // the application multiple times will not create
+        // duplicate knowledge bases.
+        // -----------------------------------------------------
+
+        await knowledgeBaseSeeder.SeedAsync(
             cancellationToken);
     }
 
@@ -43,8 +75,11 @@ public sealed class DbInitializer(
     {
         var existing =
             await db.Permissions
-                .Select(x => x.Code)
-                .ToListAsync(ct);
+                .Select(
+                    x =>
+                        x.Code)
+                .ToListAsync(
+                    ct);
 
         foreach (
             var code in Permissions.All.Except(
@@ -61,7 +96,8 @@ public sealed class DbInitializer(
                     module));
         }
 
-        await db.SaveChangesAsync(ct);
+        await db.SaveChangesAsync(
+            ct);
     }
 
     // =========================================================
@@ -77,10 +113,13 @@ public sealed class DbInitializer(
 
         var adminRole =
             await db.Roles
-                .Include(x => x.RolePermissions)
+                .Include(
+                    x =>
+                        x.RolePermissions)
                 .FirstOrDefaultAsync(
                     x =>
-                        x.NormalizedName == "ADMIN",
+                        x.NormalizedName ==
+                        "ADMIN",
                     ct);
 
         if (adminRole is null)
@@ -106,7 +145,8 @@ public sealed class DbInitializer(
             await db.Roles
                 .FirstOrDefaultAsync(
                     x =>
-                        x.NormalizedName == "USER",
+                        x.NormalizedName ==
+                        "USER",
                     ct);
 
         if (userRole is null)
@@ -130,17 +170,20 @@ public sealed class DbInitializer(
 
         var allPermissions =
             await db.Permissions
-                .ToListAsync(ct);
+                .ToListAsync(
+                    ct);
 
         var existingPermissionIds =
             await db.RolePermissions
                 .Where(
                     x =>
-                        x.RoleId == adminRole.Id)
+                        x.RoleId ==
+                        adminRole.Id)
                 .Select(
                     x =>
                         x.PermissionId)
-                .ToListAsync(ct);
+                .ToListAsync(
+                    ct);
 
         foreach (
             var permission in allPermissions.Where(
@@ -201,9 +244,11 @@ public sealed class DbInitializer(
             await db.UserRoles
                 .AnyAsync(
                     x =>
-                        x.UserId == admin.Id
+                        x.UserId ==
+                        admin.Id
                         &&
-                        x.RoleId == adminRole.Id,
+                        x.RoleId ==
+                        adminRole.Id,
                     ct);
 
         if (!adminHasRole)
@@ -238,7 +283,11 @@ public sealed class DbInitializer(
         // -----------------------------------------------------
 
         var flags =
-            new (string Key, string Name, bool Enabled)[]
+            new (
+                string Key,
+                string Name,
+                bool Enabled
+            )[]
             {
                 (
                     "AllowRegistration",
@@ -378,7 +427,8 @@ public sealed class DbInitializer(
                 .IgnoreQueryFilters()
                 .AnyAsync(
                     x =>
-                        x.Slug == "mock-model",
+                        x.Slug ==
+                        "mock-model",
                     ct);
 
         if (!mockExists)
@@ -405,7 +455,8 @@ public sealed class DbInitializer(
                 .IgnoreQueryFilters()
                 .AnyAsync(
                     x =>
-                        x.Slug == "qwen3-4b",
+                        x.Slug ==
+                        "qwen3-4b",
                     ct);
 
         if (!qwen3Exists)
